@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nuestros 2 Meses ❤️</title>
+  
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+  
+<div class="stars-container" id="starsSpace"></div>
+  <main class="memories-container">
+    
+    <h2 class="glow-anniversary">2 MESES CONTIGO :3</h2>
+
+    <div class="photo-frame">
+    <img src="ustedes.jpeg" alt="Nosotros">
+    </div>
+
+    <p class="short-phrase">GRACIAS POR ESTAR CONMIGO <3</p>
+
+    <div class="music-trigger" id="musicBtn">
+      <div class="music-icon">🎧</div>
+      <span class="music-text">presiona</span>
+    </div>
+
+    <br><br>
+
+    <div class="star-trigger" id="starBtn">
+      <div class="star-icon">⭐</div>
+      <span class="star-text">TOCA LA ESTRELLITA :> <br> <small>❤️</small></span>
+    </div>
+
+  </main>
+
+  <div class="modal-overlay" id="loveModal">
+    <div class="modal-card">
+      <button class="close-btn" id="closeBtn">&times;</button>
+      <div class="modal-star">⭐</div>
+      
+      <div class="letter-content">
+        <p>GRACIAS POR ESTAR CONMIGO, POR LOS MOMENTOS LINDOS, LAS RISAS, TU COMPAÑIA, LAS VECES QUE ESTUVISTE PARA MI. </p>
+        <p>SE QUE DOS MESES NO ES MUCHO PERO ME ENCANTA EL TIEMPO QUE PASO CONTIGO, Y ME GUSTARIA SEGUIR CON ESTA HISTORIA JUNTOS <3</p>
+        <p>Y ERES REALMENTE NOBLE COMO UNA FLOR Y ESA ES UNA RAZÓN DEL PORQUE TE AMO MI WAGURI </p>
+      
+      </div>
+      
+      <div class="modal-heart">❤️</div>
+    </div>
+  </div>
+
+ <audio id="bgMusic" src="in-the-pool.mp3" loop></audio>
+
+  <script>
+    const starBtn = document.getElementById('starBtn');
+    const loveModal = document.getElementById('loveModal');
+    const closeBtn = document.getElementById('closeBtn');
+    
+    const musicBtn = document.getElementById('musicBtn');
+    const bgMusic = document.getElementById('bgMusic');
+    const musicText = musicBtn.querySelector('.music-text');
+
+    // === GENERADOR DE ESTRELLAS CÓSMICAS ===
+    const starsSpace = document.getElementById('starsSpace');
+    const totalStars = 60;
+
+    for (let i = 0; i < totalStars; i++) {
+      const star = document.createElement('div');
+      star.classList.add('cosmic-star');
+      
+      star.style.top = Math.random() * 100 + 'vh';
+      star.style.left = Math.random() * 100 + 'vw';
+      
+      const size = Math.random() * 2.5 + 1;
+      star.style.width = size + 'px';
+      star.style.height = size + 'px';
+      
+      star.style.animationDelay = Math.random() * 3 + 's';
+      
+      starsSpace.appendChild(star);
+    }
+
+    // Estrellas fugaces
+    // Añadir más estrellas fugaces con más variedad de tiempo
+const totalShootingStars = 8; // <--- Subimos la cantidad de 3 a 8
+for (let i = 0; i < totalShootingStars; i++) {
+  const shootingStar = document.createElement('div');
+  shootingStar.classList.add('shooting-star');
+  
+  // Aparecen dispersas por toda la pantalla
+  shootingStar.style.top = Math.random() * 50 + 'vh';
+  shootingStar.style.left = Math.random() * 80 + 'vw';
+  
+  // Tiempos de retraso y velocidades distintas para que sea natural
+  shootingStar.style.animationDelay = (Math.random() * 12 + 1) + 's';
+  shootingStar.style.animationDuration = (Math.random() * 3 + 4) + 's'; // Variará entre 4 y 7 segundos
+  
+  starsSpace.appendChild(shootingStar);
+}
+    
+    // =======================================
+
+    // Lógica para reproducir/pausar la música con el audífono
+    musicBtn.addEventListener('click', () => {
+      if (bgMusic.paused) {
+        bgMusic.play();
+        musicText.textContent = "PAUSE SONG";
+        musicBtn.classList.add('playing');
+      } else {
+        bgMusic.pause();
+        musicText.textContent = "PLAY OUR SONG";
+        musicBtn.classList.remove('playing');
+      }
+    });
+
+    // Abrir la carta al tocar la estrella
+    starBtn.addEventListener('click', () => {
+      loveModal.classList.add('active');
+    });
+
+    // Cerrar la carta al tocar la X
+    closeBtn.addEventListener('click', () => {
+      loveModal.classList.remove('active');
+    });
+
+    // Cerrar si hacen clic fuera de la tarjeta
+    loveModal.addEventListener('click', (e) => {
+      if (e.target === loveModal) {
+        loveModal.classList.remove('active');
+      }
+    });
+  </script>
+</body>
+</html>
